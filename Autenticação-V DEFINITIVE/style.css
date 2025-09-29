@@ -1,0 +1,241 @@
+:root{ 
+  --azul1:#0033cc; --azul2:#00aaff; --preto:#1c1c28; --cinza:#333; --cinza2:#666; --rosa:#e91e63; --verde:#25D366;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--cinza)}
+
+/* Navbar - logo centralizada */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:linear-gradient(90deg,var(--azul1),var(--azul2));color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  padding:12px 24px
+}
+.logo{width:100%;display:flex;align-items:center;justify-content:center}
+.logo img{height:80px;max-width:260px;width:auto;margin:0 auto}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;align-items:center;padding:120px 32px 48px;background:linear-gradient(120deg,#0044cc,var(--azul2));color:#fff}
+.hero-text h4{font-size:16px;margin-bottom:6px;opacity:.95}
+.hero-text h1{font-size:40px;font-weight:800;margin-bottom:8px}
+.hero-text p{font-size:18px;margin-bottom:16px;opacity:.95}
+.hero-img img{width:100%;max-width:560px;border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+
+/* Card de Termos */
+.terms-card{background:#fff;color:#111;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.18);padding:16px;max-width:580px}
+.terms-card h3{font-size:18px;margin-bottom:8px;color:#0b2a66}
+.terms-small{border:1px solid #e5e7eb;border-radius:12px;padding:12px;height:160px;overflow:auto;background:#fafafa;margin-bottom:12px;font-size:14px;line-height:1.45}
+.terms-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.terms-actions label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+
+/* Botão Aceitar */
+.terms-btn {
+  background: var(--preto);
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: .15s;
+  position: relative;  /* garante prioridade sobre outros elementos */
+  z-index: 1;
+}
+
+/* estado habilitado */
+.terms-btn:not(:disabled) {
+  background: var(--azul1);
+  cursor: pointer;
+  opacity: 1;
+}
+
+/* hover quando habilitado */
+.terms-btn:not(:disabled):hover {
+  background: #002299; /* azul mais escuro */
+  transform: translateY(-1px);
+}
+
+/* habilitado */
+.terms-btn.enabled {
+  cursor: pointer;
+  opacity: 1;
+}
+.terms-btn.enabled:hover{transform:translateY(-1px)}
+.terms-btn:not(:disabled){ cursor:pointer; opacity:1; }
+
+.terms-success{display:none;margin-top:10px;font-size:14px;color:#0a7a2b}
+
+/* Rodapé */
+.main-footer {
+  background: #fff;
+  color: var(--cinza);
+  padding: 36px 32px 20px;
+  position: relative;
+  box-shadow: 0 -2px 6px rgba(0,0,0,.08);
+}
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.footer-section { flex: 1; min-width: 240px; }
+.footer-section h3 { font-size: 18px; margin-bottom: 10px; color: var(--preto); }
+.footer-section p { margin-bottom: 6px; font-size: 15px; color: var(--cinza2); }
+.footer-section a { color: var(--rosa); text-decoration: none; }
+.footer-section a:hover { text-decoration: underline; }
+.footer-main-logo { height: 150px; margin-bottom: 10px; transform: translateX(150px); }
+@media (max-width: 768px) {
+  .footer-main-logo {
+    transform: none;
+    margin-left: 0;
+  }
+}
+
+/* Redes sociais */
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+.footer-social span { margin-right: 8px; color: var(--cinza); }
+.social-icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #666; color: #fff; font-size: 16px; transition: background-color .25s ease; }
+.social-icon:hover { background: #333; }
+.social-icon.whatsapp-icon { background: var(--verde); }
+.social-icon.instagram-icon { background:#d1008c; }
+.social-icon.facebook-icon { background:#0033cc; }
+.social-icon.linkedin-icon { background:#1b00cc; }
+.social-icon.youtube-icon { background:#ff0000; }
+
+/* Texto legal */
+.footer-legal { border-top: 1px solid #eee; padding-top: 14px; text-align: center; font-size: 13px; color: #666; }
+
+/* Botões flutuantes */
+.floating-whatsapp-btn-left,.floating-call-btn-right{position:fixed;bottom:18px;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;text-decoration:none;box-shadow:0 6px 14px rgba(0,0,0,.22);z-index:1000;transition:transform .2s ease}
+.floating-whatsapp-btn-left{left:18px;background:var(--verde)}
+.floating-call-btn-right{right:18px;background:var(--azul2)}
+.floating-whatsapp-btn-left:hover,.floating-call-btn-right:hover{transform:translateY(-2px)}
+
+/* Tela de carregamento (overlay) */
+.loading-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.6);
+  display:none; align-items:center; justify-content:center; flex-direction:column; gap:12px;
+  color:#fff; z-index:2000; text-align:center; padding:16px;
+}
+.loading-overlay.show{ display:flex; }
+.loader{
+  width:56px; height:56px; border-radius:50%;
+  border:6px solid rgba(255,255,255,.35);
+  border-top-color:#fff; animation:spin 1s linear infinite;
+}
+@keyframes spin{ to { transform: rotate(360deg); } }
+
+/* Pop-up de Contato */
+.contact-popup {
+  position: fixed;
+  bottom: 80px; /* Ajustar para ficar acima dos botões flutuantes */
+  right: 18px;
+  z-index: 1001; /* Acima dos botões flutuantes e do overlay de carregamento */
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  padding: 16px;
+  width: 280px; /* Largura aproximada da imagem */
+  display: none; /* Inicialmente oculto */
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  transform: translateY(20px); /* Para animação de entrada */
+  opacity: 0;
+}
+
+.contact-popup.show {
+  display: flex; /* Exibir como flexbox quando ativo */
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.contact-popup-content {
+  width: 100%;
+  position: relative;
+}
+
+.contact-popup-close {
+  position: absolute;
+  top: -8px; /* Ajustar posição do X */
+  right: -8px; /* Ajustar posição do X */
+  background: #eee;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+.contact-popup-close:hover {
+  background: #ddd;
+}
+
+.popup-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--preto);
+  margin-bottom: 4px;
+}
+
+.popup-subtitle {
+  font-size: 14px;
+  color: var(--cinza2);
+  margin-bottom: 12px;
+}
+
+.popup-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--azul2); /* Cor do botão na imagem */
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.popup-phone-btn:hover {
+  background: var(--azul1);
+}
+
+/* Responsividade */
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr;gap:20px;padding:110px 20px 36px;text-align:center}
+  .hero-text h1{font-size:34px}
+  .hero-text p{font-size:16px}
+  .hero-img img{max-width:520px;margin:0 auto}
+  .terms-card{margin:0 auto}
+}
+@media (max-width:640px){
+  .navbar{padding:10px 16px}
+  .logo img{height:50px}
+  .footer-content {flex-direction: column; gap: 20px;}
+  .footer-social {justify-content: center; flex-wrap: wrap;}
+  /* Responsividade para o pop-up */
+  .contact-popup {
+    width: calc(100% - 36px); /* Ocupa quase toda a largura em telas pequenas */
+    left: 18px; /* Centraliza */
+    right: 18px;
+    bottom: 80px; /* Mantém acima dos botões flutuantes */
+  }
+}
